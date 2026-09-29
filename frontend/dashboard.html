@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard - CycleFit</title>
+<meta name="description" content="Your current cycle phase, mood check-in, body metrics and today's workout.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="container">
+    <a href="index.html" class="nav-logo">CycleFit</a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+      <li><a href="dashboard.html" data-page="dashboard.html">Dashboard</a></li>
+      <li><a href="blog.html" data-page="blog.html">Blog</a></li>
+      <li><a href="about.html" data-page="about.html">About</a></li>
+      <li><a href="contact.html" data-page="contact.html">Contact</a></li>
+      <li><a href="edit-profile.html" data-page="edit-profile.html">Edit profile</a></li>
+      <li><a href="#" id="logout-link">Log out</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="index.html">Home</a><span class="sep">/</span><span class="current">Dashboard</span>
+    </nav>
+  </div>
+
+  <section class="section-tight" style="padding-top:4px;">
+    <div class="container">
+      <p class="eyebrow">Welcome back<span id="welcome-name"></span></p>
+      <h1 style="font-size:2rem;">Here's where you're at today</h1>
+
+      <!-- Phase banner: shown up top, current phase emphasized -->
+      <div id="phase-skel" class="skel skel-tile" style="margin-top:20px;"></div>
+      <div id="phase-content" style="display:none; margin-top:20px;">
+        <div class="phase-strip" id="phase-strip"></div>
+        <p id="phase-note" style="margin-top:10px;"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="dash-grid">
+
+        <!-- Wide tile: today's workout -->
+        <div class="tile tile-wide">
+          <div class="t-label">Today's workout</div>
+          <h3>Pick your setup</h3>
+          <p>Choose your equipment, the body part you want to train and the time you have today. CycleFit builds the session around your phase, your mood and energy, your level, and what you can do right now.</p>
+
+          <p class="mini-label">Equipment</p>
+          <div class="choice-row">
+            <input type="radio" name="w-equipment" id="w-eq-home" value="Home" checked>
+            <label class="chip" for="w-eq-home">Home</label>
+            <input type="radio" name="w-equipment" id="w-eq-gym" value="Gym">
+            <label class="chip" for="w-eq-gym">Gym</label>
+          </div>
+          <p class="mini-label">Focus</p>
+          <div class="choice-row">
+            <input type="radio" name="w-bodypart" id="w-bp-upper" value="Upper" checked>
+            <label class="chip" for="w-bp-upper">Upper</label>
+            <input type="radio" name="w-bodypart" id="w-bp-lower" value="Lower">
+            <label class="chip" for="w-bp-lower">Lower</label>
+          </div>
+          <p class="mini-label">Time today</p>
+          <div class="choice-row">
+            <input type="radio" name="w-minutes" id="w-min-15" value="15">
+            <label class="chip" for="w-min-15">15 min</label>
+            <input type="radio" name="w-minutes" id="w-min-30" value="30" checked>
+            <label class="chip" for="w-min-30">30 min</label>
+            <input type="radio" name="w-minutes" id="w-min-45" value="45">
+            <label class="chip" for="w-min-45">45 min or more</label>
+          </div>
+          <button class="btn btn-primary" id="get-workout-btn" style="align-self:flex-start;">Show my workout</button>
+
+          <div id="workout-skel" class="skel skel-tile" style="display:none; margin-top:16px;"></div>
+          <div id="workout-result" style="margin-top:16px;"></div>
+        </div>
+
+        <!-- Goal -->
+        <div class="tile" id="goal-tile">
+          <div class="t-label">Your goal</div>
+          <div id="goal-skel">
+            <div class="skel skel-line w-60"></div>
+            <div class="skel skel-line w-40"></div>
+            <div class="skel skel-line"></div>
+          </div>
+          <div id="goal-empty" style="display:none;">
+            <h3>Set your goal</h3>
+            <p>Tell CycleFit what you are working toward, how much time you have and what you can do today, and every workout will fit you.</p>
+            <a href="goals-setup.html" class="btn btn-primary">Set up my training</a>
+          </div>
+          <div id="goal-content" style="display:none;">
+            <h3 id="goal-title"></h3>
+            <div id="goal-track">
+              <p id="goal-stage" style="color:var(--ink); font-weight:600; margin-bottom:2px;"></p>
+              <p id="goal-desc"></p>
+              <div class="progress" aria-hidden="true"><div class="progress-bar" id="goal-bar"></div></div>
+              <p class="field-hint" id="goal-sessions" style="margin-top:0;"></p>
+              <div class="notice" id="goal-suggest" style="display:none;">
+                <p>You have done enough sessions at this stage. Ready for the next one?</p>
+                <div class="row-actions">
+                  <button class="btn btn-primary" id="suggest-yes">Yes, move up</button>
+                  <button class="btn btn-secondary" id="suggest-no">Not yet</button>
+                </div>
+              </div>
+              <div class="row-actions">
+                <button class="btn btn-secondary" id="goal-down">Step back a stage</button>
+                <button class="btn btn-secondary" id="goal-up">Move up a stage</button>
+              </div>
+            </div>
+            <p id="goal-general" style="display:none;">Your plan follows your phase, energy and level. There are no extra drills for this goal.</p>
+            <p id="goal-error" style="display:none; color:#9C3620;"></p>
+            <p style="margin:10px 0 0;"><a href="goals-setup.html">Change goal, time or abilities</a></p>
+          </div>
+        </div>
+
+        <!-- Mood check-in -->
+        <div class="tile">
+          <div class="t-label">Daily check-in</div>
+          <h3>How are you feeling?</h3>
+          <select id="mood-select">
+            <option value="Low">Low</option>
+            <option value="Okay" selected>Okay</option>
+            <option value="Good">Good</option>
+            <option value="Great">Great</option>
+          </select>
+          <label for="energy-range" style="margin-top:-6px;">Energy: <span id="energy-val">6</span>/10</label>
+          <input type="range" id="energy-range" min="1" max="10" value="6" style="margin-bottom:14px;">
+          <button class="btn btn-secondary" id="save-mood-btn">Log today's mood</button>
+          <p id="mood-confirm" style="display:none; color:var(--ok); font-size:.85rem; margin-top:8px;">Saved - today's workout will reflect this.</p>
+        </div>
+
+        <!-- Body metrics -->
+        <div class="tile">
+          <div class="t-label">Body metrics</div>
+          <h3>BMI</h3>
+          <div id="bmi-skel" class="skel skel-line w-60"></div>
+          <div id="bmi-content" style="display:none;">
+            <p id="bmi-value" style="font-size:1.4rem; color:var(--ink); margin-bottom:4px;"></p>
+            <p id="bmi-category" style="font-size:.85rem;"></p>
+            <p class="field-hint" style="margin-top:0;">Shown as one data point, not a goal.</p>
+          </div>
+        </div>
+
+        <!-- Cycle tracker link -->
+        <div class="tile">
+          <div class="t-label">Cycle tracker</div>
+          <h3>Your history</h3>
+          <p>See past mood logs and how your energy has moved across recent cycles.</p>
+          <a href="#mood-history" class="btn btn-secondary">View mood history</a>
+        </div>
+
+        <!-- Edit profile -->
+        <div class="tile">
+          <div class="t-label">Settings</div>
+          <h3>Edit your profile</h3>
+          <p>Update your weight, height, period date, equipment, or anything else you entered when you signed up.</p>
+          <a href="edit-profile.html" class="btn btn-secondary">Edit profile</a>
+        </div>
+
+      </div>
+
+      <!-- Mood history -->
+      <div id="mood-history" style="margin-top:40px;">
+        <h2 style="font-size:1.4rem;">Recent check-ins</h2>
+        <div id="history-skel" class="skel skel-tile"></div>
+        <ul id="history-list" style="display:none; list-style:none; padding:0; margin:0;"></ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <a href="index.html" class="nav-logo">CycleFit</a>
+    <nav aria-label="Footer">
+      <a href="about.html">About</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Contact</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+<script>
+requireLogin();
+const username = currentUsername();
+document.getElementById('welcome-name').textContent = username ? `, ${username}` : '';
+
+document.getElementById('logout-link').addEventListener('click', (e) => {
+  e.preventDefault();
+  localStorage.removeItem('cf_username');
+  window.location.href = 'index.html';
+});
+
+document.getElementById('energy-range').addEventListener('input', (e) => {
+  document.getElementById('energy-val').textContent = e.target.value;
+});
+
+// ---- Phase banner ----
+const PHASES = [
+  { key: 'Menstrual', label: 'Days 1–5', name: 'Menstrual' },
+  { key: 'Follicular', label: 'Days 6–13', name: 'Follicular' },
+  { key: 'Ovulatory', label: 'Days 14–16', name: 'Ovulatory' },
+  { key: 'Luteal', label: 'Days 17–28', name: 'Luteal' },
+];
+
+async function loadPhase() {
+  try {
+    const data = await api(`/cycle?username=${encodeURIComponent(username)}`);
+    const strip = document.getElementById('phase-strip');
+    strip.innerHTML = PHASES.map(p => `
+      <div class="phase-tile ${p.key === data.phase ? 'current' : ''}">
+        <div class="p-days">${p.label}</div>
+        <div class="p-name">${p.name}</div>
+      </div>`).join('');
+    document.getElementById('phase-note').textContent = `Cycle day ${data.day} - you're in your ${data.phase} phase.`;
+    swapSkeleton('phase-skel', 'phase-content');
+    return data.phase;
+  } catch {
+    document.getElementById('phase-note').textContent = 'Complete your profile to see your phase.';
+    swapSkeleton('phase-skel', 'phase-content');
+  }
+}
+
+// ---- BMI ----
+async function loadBmi() {
+  try {
+    const profile = await api(`/profile?username=${encodeURIComponent(username)}`);
+    if (profile.Weight && profile.Height) {
+      const bmi = await api(`/bmi?weight=${profile.Weight}&height=${profile.Height}`);
+      document.getElementById('bmi-value').textContent = bmi.bmi;
+      document.getElementById('bmi-category').textContent = bmi.category;
+      swapSkeleton('bmi-skel', 'bmi-content');
+    }
+  } catch { /* leave skeleton if profile isn't ready yet */ }
+}
+
+// ---- Mood ----
+document.getElementById('save-mood-btn').addEventListener('click', async () => {
+  const mood = document.getElementById('mood-select').value;
+  const energy = Number(document.getElementById('energy-range').value);
+  try {
+    await api('/mood', { method: 'POST', body: { username, mood, energy } });
+    document.getElementById('mood-confirm').style.display = 'block';
+    loadHistory();
+  } catch { /* API may not be running in this preview */ }
+});
+
+async function loadHistory() {
+  try {
+    const data = await api(`/moods?username=${encodeURIComponent(username)}`);
+    const list = document.getElementById('history-list');
+    list.innerHTML = (data.moods || []).slice(0, 6).map(m => `
+      <li style="display:flex; justify-content:space-between; padding:10px 0; border-top:1px solid var(--line);">
+        <span>${m.date}</span><span>${m.mood}</span><span>${m.energy}/10</span>
+      </li>`).join('') || '<li>No check-ins yet.</li>';
+    swapSkeleton('history-skel', 'history-list');
+  } catch { /* handled by skeleton staying visible */ }
+}
+
+// ---- Goal ----
+let goalState = null;
+let dismissedSuggest = false;
+
+function show(id, on) { document.getElementById(id).style.display = on ? 'block' : 'none'; }
+
+async function loadGoal(firstLoad) {
+  try {
+    const s = await api(`/goals?username=${encodeURIComponent(username)}`);
+    show('goal-skel', false);
+    if (!s.ok) {
+      goalState = null;
+      show('goal-content', false);
+      show('goal-empty', true);
+      return;
+    }
+    goalState = s;
+    show('goal-empty', false);
+    show('goal-content', true);
+    show('goal-error', false);
+    document.getElementById('goal-title').textContent = s.goal_label;
+
+    // Her saved time per session is the default for today, but only on first
+    // load, so it never overrides a choice she just made on the page.
+    if (firstLoad) {
+      const chip = document.querySelector(`input[name=w-minutes][value="${s.time_budget}"]`);
+      if (chip) chip.checked = true;
+    }
+
+    const t = s.track;
+    show('goal-track', !!t);
+    show('goal-general', !t);
+    if (!t) return;
+
+    document.getElementById('goal-stage').textContent = `Stage ${t.stage_order} of ${t.total_stages}: ${t.stage_name}`;
+    document.getElementById('goal-desc').textContent = t.description;
+
+    const pct = t.is_final ? 100 : Math.min(100, Math.round((t.sessions_logged / t.sessions_to_unlock) * 100));
+    document.getElementById('goal-bar').style.width = pct + '%';
+    document.getElementById('goal-sessions').textContent = t.is_final
+      ? 'You are on the final stage. Keep building reps and consistency.'
+      : `${t.sessions_logged} of ${t.sessions_to_unlock} sessions logged at this stage${t.logged_today ? ' (logged today)' : ''}.`;
+
+    show('goal-suggest', t.ready_to_advance && !dismissedSuggest);
+    document.getElementById('goal-up').disabled = t.is_final;
+    document.getElementById('goal-down').disabled = t.stage_order <= 1;
+  } catch {
+    show('goal-skel', false);
+    show('goal-content', true);
+    show('goal-track', false);
+    document.getElementById('goal-error').textContent = "Couldn't load your goal. Check that the CycleFit API is running.";
+    show('goal-error', true);
+  }
+}
+
+async function goalAction(path) {
+  try {
+    const s = await api(path, { method: 'POST', body: { username } });
+    if (s.ok) { dismissedSuggest = false; loadGoal(false); }
+  } catch { /* API not reachable, leave the card as it is */ }
+}
+document.getElementById('goal-up').addEventListener('click', () => goalAction('/goals/advance'));
+document.getElementById('goal-down').addEventListener('click', () => goalAction('/goals/step-back'));
+document.getElementById('suggest-yes').addEventListener('click', () => goalAction('/goals/advance'));
+document.getElementById('suggest-no').addEventListener('click', () => { dismissedSuggest = true; show('goal-suggest', false); });
+
+// ---- Workout ----
+function renderChecklist(items) {
+  return '<ul class="checklist">' + items.map(item => `
+    <li class="check-item"><label><input type="checkbox"><span>${item}</span></label></li>
+  `).join('') + '</ul>';
+}
+
+document.getElementById('get-workout-btn').addEventListener('click', async () => {
+  const equipment = document.querySelector('input[name=w-equipment]:checked').value;
+  const bodyPart = document.querySelector('input[name=w-bodypart]:checked').value;
+  const minutes = document.querySelector('input[name=w-minutes]:checked').value;
+  // Read mood/energy live from the check-in tile, rather than only relying
+  // on whatever was last saved to the mood log - so moving the slider and
+  // asking for a workout again always reflects what's on screen right now.
+  const mood = document.getElementById('mood-select').value;
+  const energy = Number(document.getElementById('energy-range').value);
+
+  const resultEl = document.getElementById('workout-result');
+  const skelEl = document.getElementById('workout-skel');
+  resultEl.innerHTML = '';
+  skelEl.style.display = 'block';
+  try {
+    const data = await api(`/workout?username=${encodeURIComponent(username)}&equipment=${equipment}&body_part=${bodyPart}&mood=${encodeURIComponent(mood)}&energy=${energy}&minutes=${minutes}`);
+    skelEl.style.display = 'none';
+    if (!data.exercises) throw new Error(data.message || 'No plan');
+
+    const phaseNote = data.phase_used !== data.calendar_phase
+      ? `Calendar says ${data.calendar_phase} - today's mood/energy shifted this to a ${data.phase_used} plan.`
+      : `${data.phase_used} phase plan.`;
+    const adjustNote = (data.adjustments || []).length
+      ? `<p class="section-note">${data.adjustments.join(' ')}</p>` : '';
+
+    const drills = data.goal_drills || [];
+    const drillSection = (data.goal && drills.length) ? `
+      <div class="workout-section">
+        <h4>Goal drills</h4>
+        <p class="section-note" style="margin:0 0 8px;">${data.goal.stage_name} (stage ${data.goal.stage} of ${data.goal.total_stages}). Working toward: ${data.goal.label}.</p>
+        ${renderChecklist(drills)}
+      </div>` : '';
+    const logSection = data.goal ? `
+      <div class="workout-section">
+        <button class="btn btn-secondary" id="log-session-btn">I finished today's session</button>
+        <p class="section-note" id="log-msg"></p>
+      </div>` : '';
+
+    resultEl.innerHTML = `
+      <div class="workout-section">
+        <h4>Instructions</h4>
+        <p style="margin-bottom:4px;"><span class="badge">${data.intensity}</span> <span class="badge">${data.fitness_level}</span></p>
+        <p class="section-note" style="margin-top:8px;">${phaseNote} ${data.instructions}</p>
+        ${adjustNote}
+      </div>
+      <div class="workout-section">
+        <h4>Warmup</h4>
+        ${renderChecklist(data.warmup || [])}
+        <p class="section-note">${data.warmup_note || ''}</p>
+      </div>
+      ${drillSection}
+      <div class="workout-section">
+        <h4>Workout</h4>
+        ${renderChecklist(data.exercises || [])}
+      </div>
+      <div class="workout-section">
+        <h4>Stretching</h4>
+        ${renderChecklist(data.stretch || [])}
+        <p class="section-note">${data.stretch_note || ''}</p>
+      </div>
+      ${logSection}
+    `;
+
+    const logBtn = document.getElementById('log-session-btn');
+    if (logBtn) {
+      logBtn.addEventListener('click', async () => {
+        const msg = document.getElementById('log-msg');
+        const alreadyLogged = goalState && goalState.track && goalState.track.logged_today;
+        logBtn.disabled = true;
+        try {
+          const s = await api('/goals/log-session', { method: 'POST', body: { username } });
+          if (!s.ok) { msg.textContent = s.message; return; }
+          msg.textContent = alreadyLogged
+            ? 'Today is already logged. One session counts per day.'
+            : (s.track.ready_to_advance
+                ? 'Logged. You have done enough sessions to move up a stage. Check your goal card.'
+                : 'Logged. Nice work.');
+          dismissedSuggest = false;
+          loadGoal(false);
+        } catch {
+          msg.textContent = "Couldn't log the session. Check that the API is running.";
+          logBtn.disabled = false;
+        }
+      });
+    }
+
+    // Log this check-in in the background so mood history stays accurate too.
+    api('/mood', { method: 'POST', body: { username, mood, energy } }).then(loadHistory).catch(() => {});
+  } catch {
+    skelEl.style.display = 'none';
+    resultEl.innerHTML = '<p style="color:#9C3620;">Couldn\'t load a workout - make sure the CycleFit API is running and your profile is complete.</p>';
+  }
+});
+
+loadPhase();
+loadBmi();
+loadHistory();
+loadGoal(true);
+</script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set up your training - CycleFit</title>
+<meta name="description" content="Tell CycleFit your goal, your time and what you can do today, so every workout fits you.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="container">
+    <a href="index.html" class="nav-logo">CycleFit</a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+      <li><a href="dashboard.html" data-page="dashboard.html">Dashboard</a></li>
+      <li><a href="blog.html" data-page="blog.html">Blog</a></li>
+      <li><a href="about.html" data-page="about.html">About</a></li>
+      <li><a href="edit-profile.html" data-page="edit-profile.html">Edit profile</a></li>
+      <li><a href="#" id="logout-link">Log out</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="index.html">Home</a><span class="sep">/</span><a href="dashboard.html">Dashboard</a><span class="sep">/</span><span class="current">Training setup</span>
+    </nav>
+  </div>
+
+  <section class="section" style="padding-top:16px;">
+    <div class="container" style="max-width:640px; margin-left:0;">
+      <h1>Set up your training</h1>
+      <p>Three short steps. Your answers shape every workout you get, and you can change them any time. There are no wrong answers.</p>
+
+      <p class="step-count" id="step-count">Step 1 of 3</p>
+      <div class="progress" aria-hidden="true"><div class="progress-bar" id="progress-bar"></div></div>
+
+      <form id="setup-form" novalidate>
+
+        <!-- Step 1: goal -->
+        <div class="step active" id="step-1">
+          <h2 style="font-size:1.35rem;">What are you working toward?</h2>
+          <div class="option-list">
+            <input type="radio" name="goal" id="g-general" value="General">
+            <label class="option" for="g-general"><span class="o-title">Build general strength and energy</span><span class="o-desc">A steady all-round base. Your normal plan, no extra drills.</span></label>
+
+            <input type="radio" name="goal" id="g-pushup" value="Pushup">
+            <label class="option" for="g-pushup"><span class="o-title">Learn a full push-up</span><span class="o-desc">Start from the wall and work up to the floor, one stage at a time.</span></label>
+
+            <input type="radio" name="goal" id="g-pullup" value="Pullup">
+            <label class="option" for="g-pullup"><span class="o-title">Learn a pull-up</span><span class="o-desc">Builds from hangs to full pull-ups. You will need a sturdy bar.</span></label>
+
+            <input type="radio" name="goal" id="g-flex" value="Flexibility">
+            <label class="option" for="g-flex"><span class="o-title">Improve flexibility (touch your toes)</span><span class="o-desc">Short daily stretches that build toward a full forward fold.</span></label>
+
+            <input type="radio" name="goal" id="g-habit" value="Habit">
+            <label class="option" for="g-habit"><span class="o-title">Build a consistent habit</span><span class="o-desc">Showing up matters more than intensity. Sessions start very small.</span></label>
+          </div>
+        </div>
+
+        <!-- Step 2: time -->
+        <div class="step" id="step-2">
+          <h2 style="font-size:1.35rem;">How much time can you give a session?</h2>
+          <p class="field-hint" style="margin-top:0;">Think of a normal day between classes. You can change this on the day if you have more or less time.</p>
+          <div class="choice-row">
+            <input type="radio" name="time" id="t-15" value="15">
+            <label class="chip" for="t-15">15 minutes</label>
+            <input type="radio" name="time" id="t-30" value="30">
+            <label class="chip" for="t-30">About 30 minutes</label>
+            <input type="radio" name="time" id="t-45" value="45">
+            <label class="chip" for="t-45">45 minutes or more</label>
+          </div>
+
+          <h2 style="font-size:1.35rem; margin-top:24px;">How many days a week can you train?</h2>
+          <p class="field-hint" style="margin-top:0;">Be realistic. A few sessions you actually do beat many you skip.</p>
+          <div class="choice-row">
+            <input type="radio" name="days" id="d-23" value="2-3">
+            <label class="chip" for="d-23">2 to 3 days</label>
+            <input type="radio" name="days" id="d-45" value="4-5">
+            <label class="chip" for="d-45">4 to 5 days</label>
+            <input type="radio" name="days" id="d-daily" value="daily">
+            <label class="chip" for="d-daily">Every day</label>
+          </div>
+        </div>
+
+        <!-- Step 3: ability check -->
+        <div class="step" id="step-3">
+          <h2 style="font-size:1.35rem;">What can you do right now?</h2>
+          <p class="field-hint" style="margin-top:0;">This decides where your exercises start, and swaps out anything that is too hard for now.</p>
+
+          <p class="ability-q">Push-ups</p>
+          <div class="choice-row">
+            <input type="radio" name="ab-pushup" id="a-pu-f" value="Full"><label class="chip" for="a-pu-f">Full push-ups</label>
+            <input type="radio" name="ab-pushup" id="a-pu-m" value="Modified"><label class="chip" for="a-pu-m">On my knees</label>
+            <input type="radio" name="ab-pushup" id="a-pu-n" value="NotYet"><label class="chip" for="a-pu-n">Not yet</label>
+          </div>
+
+          <p class="ability-q">Squats</p>
+          <div class="choice-row">
+            <input type="radio" name="ab-squat" id="a-sq-f" value="Full"><label class="chip" for="a-sq-f">Full depth</label>
+            <input type="radio" name="ab-squat" id="a-sq-m" value="Modified"><label class="chip" for="a-sq-m">Shallow</label>
+            <input type="radio" name="ab-squat" id="a-sq-n" value="NotYet"><label class="chip" for="a-sq-n">I need support</label>
+          </div>
+
+          <p class="ability-q">Plank hold</p>
+          <div class="choice-row">
+            <input type="radio" name="ab-plank" id="a-pl-f" value="Full"><label class="chip" for="a-pl-f">30 seconds or more</label>
+            <input type="radio" name="ab-plank" id="a-pl-m" value="Modified"><label class="chip" for="a-pl-m">Under 30 seconds</label>
+            <input type="radio" name="ab-plank" id="a-pl-n" value="NotYet"><label class="chip" for="a-pl-n">Not yet</label>
+          </div>
+
+          <p class="ability-q">Light cardio, like jumping jacks or jogging in place</p>
+          <div class="choice-row">
+            <input type="radio" name="ab-cardio" id="a-ca-f" value="Full"><label class="chip" for="a-ca-f">Comfortable</label>
+            <input type="radio" name="ab-cardio" id="a-ca-m" value="Modified"><label class="chip" for="a-ca-m">I tire quickly</label>
+            <input type="radio" name="ab-cardio" id="a-ca-n" value="NotYet"><label class="chip" for="a-ca-n">Very hard right now</label>
+          </div>
+        </div>
+
+        <p id="form-error" role="alert" style="color:#9C3620; display:none;"></p>
+        <div class="row-actions" style="margin-top:8px;">
+          <button type="button" class="btn btn-secondary" id="back-btn" style="display:none;">Back</button>
+          <button type="button" class="btn btn-primary" id="next-btn">Next</button>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <a href="index.html" class="nav-logo">CycleFit</a>
+    <nav aria-label="Footer">
+      <a href="about.html">About</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Contact</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+<script>
+requireLogin();
+const username = currentUsername();
+const TOTAL = 3;
+let step = 1;
+
+document.getElementById('logout-link').addEventListener('click', (e) => {
+  e.preventDefault();
+  localStorage.removeItem('cf_username');
+  window.location.href = 'index.html';
+});
+
+const errorEl = document.getElementById('form-error');
+const nextBtn = document.getElementById('next-btn');
+const backBtn = document.getElementById('back-btn');
+
+function picked(name) {
+  const el = document.querySelector(`input[name="${name}"]:checked`);
+  return el ? el.value : null;
+}
+
+function showStep(n) {
+  step = n;
+  document.querySelectorAll('.step').forEach((s, i) => s.classList.toggle('active', i + 1 === n));
+  document.getElementById('step-count').textContent = `Step ${n} of ${TOTAL}`;
+  document.getElementById('progress-bar').style.width = `${(n / TOTAL) * 100}%`;
+  backBtn.style.display = n === 1 ? 'none' : 'inline-flex';
+  nextBtn.textContent = n === TOTAL ? 'Finish setup' : 'Next';
+  errorEl.style.display = 'none';
+}
+
+function validate(n) {
+  if (n === 1 && !picked('goal')) return 'Please choose a goal to continue.';
+  if (n === 2 && (!picked('time') || !picked('days'))) return 'Please choose your time and your days per week.';
+  if (n === 3 && !['ab-pushup', 'ab-squat', 'ab-plank', 'ab-cardio'].every(picked)) return 'Please answer all four questions.';
+  return null;
+}
+
+backBtn.addEventListener('click', () => showStep(step - 1));
+
+nextBtn.addEventListener('click', async () => {
+  const problem = validate(step);
+  if (problem) {
+    errorEl.textContent = problem;
+    errorEl.style.display = 'block';
+    return;
+  }
+  if (step < TOTAL) { showStep(step + 1); return; }
+
+  nextBtn.disabled = true;
+  nextBtn.textContent = 'Saving...';
+  try {
+    const result = await api('/goals/setup', {
+      method: 'POST',
+      body: {
+        username,
+        goal: picked('goal'),
+        time_budget: Number(picked('time')),
+        days_per_week: picked('days'),
+        abilities: {
+          pushup: picked('ab-pushup'),
+          squat: picked('ab-squat'),
+          plank: picked('ab-plank'),
+          cardio: picked('ab-cardio'),
+        },
+      },
+    });
+    if (result.ok) {
+      window.location.href = 'dashboard.html';
+      return;
+    }
+    errorEl.textContent = result.message || 'Could not save your setup.';
+  } catch {
+    errorEl.textContent = "Couldn't reach the CycleFit API. Make sure it is running, then try again.";
+  }
+  errorEl.style.display = 'block';
+  nextBtn.disabled = false;
+  nextBtn.textContent = 'Finish setup';
+});
+
+// If she has already done this once, pre-fill her earlier answers so changing
+// one thing does not mean re-entering everything.
+async function prefill() {
+  try {
+    const s = await api(`/goals?username=${encodeURIComponent(username)}`);
+    if (!s.ok) return;
+    const set = (name, value) => {
+      const el = document.querySelector(`input[name="${name}"][value="${value}"]`);
+      if (el) el.checked = true;
+    };
+    set('goal', s.goal);
+    set('time', s.time_budget);
+    set('days', s.days_per_week);
+    Object.entries(s.abilities || {}).forEach(([movement, level]) => set(`ab-${movement}`, level));
+  } catch { /* first time through, nothing to prefill */ }
+}
+
+showStep(1);
+prefill();
+</script>
+</body>
+</html>

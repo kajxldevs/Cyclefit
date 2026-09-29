@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create your profile - CycleFit</title>
+<meta name="description" content="Set up your CycleFit profile: cycle details, equipment and fitness level.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="container">
+    <a href="index.html" class="nav-logo">CycleFit</a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+      <li><a href="index.html" data-page="index.html">Home</a></li>
+      <li><a href="about.html" data-page="about.html">About</a></li>
+      <li><a href="index.html#faq">FAQ</a></li>
+      <li><a href="blog.html" data-page="blog.html">Blog</a></li>
+      <li><a href="contact.html" data-page="contact.html">Contact</a></li>
+      <li><a href="login.html" data-page="login.html">Log in</a></li>
+      <li><a href="create-profile.html" class="nav-cta">Get started</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="index.html">Home</a><span class="sep">/</span><span class="current">Create profile</span>
+    </nav>
+  </div>
+
+  <section class="section" style="padding-top:16px;">
+    <div class="container">
+      <h1>Create your profile</h1>
+      <p style="max-width:56ch;">Fill this in once - CycleFit uses it to work out your current cycle phase and to shape the exercises you're shown.</p>
+
+      <form id="profile-form" style="max-width:560px; margin-top:12px;">
+
+        <fieldset>
+          <legend style="font-weight:600; margin-bottom:12px;">Account</legend>
+          <label for="username">Username</label>
+          <input id="username" required autocomplete="username">
+          <label for="password">Password</label>
+          <input id="password" type="password" required autocomplete="new-password">
+        </fieldset>
+
+        <fieldset>
+          <legend style="font-weight:600; margin-bottom:12px;">About you</legend>
+          <label for="name">Name</label>
+          <input id="name" required autocomplete="name">
+
+          <label for="age">Age</label>
+          <input id="age" type="number" min="13" max="90" required>
+
+          <label for="weight">Weight (kg)</label>
+          <input id="weight" type="number" step="0.1" min="30" required>
+
+          <label for="height">Height (cm)</label>
+          <input id="height" type="number" step="0.1" min="100" required>
+
+          <label for="activity">Activity level</label>
+          <select id="activity" required>
+            <option value="">Select one</option>
+            <option>Sedentary - little to no exercise</option>
+            <option>Light - 1-2x a week</option>
+            <option selected>Moderate - 3-4x a week</option>
+            <option>Active - 5-6x a week</option>
+          </select>
+
+          <label for="diet">Diet</label>
+          <select id="diet" required>
+            <option value="">Select one</option>
+            <option>Pure veg</option>
+            <option>Vegetarian (with eggs)</option>
+            <option>Non-vegetarian</option>
+            <option>Vegan</option>
+          </select>
+        </fieldset>
+
+        <fieldset>
+          <legend style="font-weight:600; margin-bottom:12px;">Your cycle</legend>
+          <label for="recent-period">Start date of your last period</label>
+          <input id="recent-period" type="date" required>
+
+          <label for="bleed-days">How many days do you usually bleed?</label>
+          <input id="bleed-days" type="number" min="1" max="10" value="5" required>
+          <p class="field-hint">This sets how long your menstrual phase runs before CycleFit moves you into the follicular phase.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend style="font-weight:600; margin-bottom:12px;">Training setup</legend>
+          <label>What equipment do you have access to?</label>
+          <div class="choice-row">
+            <input type="radio" name="equipment" id="eq-home" value="Home" checked>
+            <label class="chip" for="eq-home">Home</label>
+            <input type="radio" name="equipment" id="eq-gym" value="Gym">
+            <label class="chip" for="eq-gym">Gym</label>
+          </div>
+
+          <label>What's your fitness level?</label>
+          <div class="choice-row">
+            <input type="radio" name="level" id="lvl-beginner" value="Beginner" checked>
+            <label class="chip" for="lvl-beginner">Beginner</label>
+            <input type="radio" name="level" id="lvl-intermediate" value="Intermediate">
+            <label class="chip" for="lvl-intermediate">Intermediate</label>
+            <input type="radio" name="level" id="lvl-advanced" value="Advanced">
+            <label class="chip" for="lvl-advanced">Advanced</label>
+          </div>
+          <p class="field-hint">This changes how many exercises show up each day - Beginner sessions stay short and form-focused, Advanced sessions push further even on a lighter-energy day.</p>
+        </fieldset>
+
+        <p id="form-error" role="alert" style="color:#9C3620; display:none;"></p>
+        <button class="btn btn-primary btn-block" type="submit" id="submit-btn">Create profile</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <a href="index.html" class="nav-logo">CycleFit</a>
+    <nav aria-label="Footer">
+      <a href="about.html">About</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Contact</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+<script>
+function toDDMMYYYY(isoDate) {
+  const [y, m, d] = isoDate.split('-');
+  return `${d}/${m}/${y}`;
+}
+
+document.getElementById('profile-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const errorEl = document.getElementById('form-error');
+  const submitBtn = document.getElementById('submit-btn');
+  errorEl.style.display = 'none';
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Saving…';
+
+  const username = document.getElementById('username').value.trim();
+  const password = document.getElementById('password').value;
+  const equipment = document.querySelector('input[name=equipment]:checked').value;
+  const fitnessLevel = document.querySelector('input[name=level]:checked').value;
+
+  try {
+    // Sign up (fine if the account already exists - we just move on).
+    await api('/signup', { method: 'POST', body: { username, password } }).catch(() => {});
+    await api('/login', { method: 'POST', body: { username, password } });
+
+    await api('/profile', {
+      method: 'POST',
+      body: {
+        username,
+        name: document.getElementById('name').value,
+        age: Number(document.getElementById('age').value),
+        weight: Number(document.getElementById('weight').value),
+        height: Number(document.getElementById('height').value),
+        activity_level: document.getElementById('activity').value,
+        recent_period: toDDMMYYYY(document.getElementById('recent-period').value),
+        diet: document.getElementById('diet').value,
+        bleed_days: Number(document.getElementById('bleed-days').value),
+        equipment,
+        fitness_level: fitnessLevel,
+      },
+    });
+
+    localStorage.setItem('cf_username', username);
+    window.location.href = 'goals-setup.html';
+  } catch (err) {
+    errorEl.textContent = "Couldn't save your profile - check that the CycleFit API is running, then try again.";
+    errorEl.style.display = 'block';
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Create profile';
+  }
+});
+</script>
+</body>
+</html>
